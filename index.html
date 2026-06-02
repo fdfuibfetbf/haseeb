@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Austem.io | Empowering Every Learner</title>
+    <link rel="icon" type="image/png" href="favicon.png" />
+    
+    <!-- Google Fonts -->
+    <!-- 'Fredoka' is the closest free Google Font match to 'Grilled Cheese BTN Wide' (Your Brand Font) -->
+    <!-- 'Poppins' is your Secondary Brand Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- BRAND VARIABLES (From PDF) --- */
+        :root {
+            --brand-purple: #7e85eb;
+            --brand-orange: #fe826a;
+            --brand-cream: #fff3ec;
+            --brand-dark: #38383a;
+            --white: #ffffff;
+            
+            --font-heading: 'Fredoka', sans-serif; 
+            --font-body: 'Poppins', sans-serif;
+        }
+
+        /* --- GLOBAL RESET --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--brand-cream);
+            color: var(--brand-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            font-weight: 600;
+            color: var(--brand-purple);
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: var(--brand-dark);
+        }
+
+        a {
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* --- UTILITIES --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-family: var(--font-heading);
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            border: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-primary {
+            background-color: var(--brand-orange);
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(254, 130, 106, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            background-color: #e5725c;
+            box-shadow: 0 6px 20px rgba(254, 130, 106, 0.6);
+        }
+
+        .section-padding {
+            padding: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 50px auto;
+            font-size: 1.1rem;
+            opacity: 0.8;
+        }
+
+        /* --- HEADER / NAVIGATION --- */
+        header {
+            background-color: var(--white);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+
+        header .container,
+        .section-padding .container,
+        footer .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .pattern {
+            position: absolute;
+            pointer-events: none;
+            z-index: 1;
+            height: auto;
+            max-width: 45vw;
+            opacity: 0.6;
+        }
+
+        .pattern-cloud {
+            top: 30px;
+            left: 40px;
+            width: 180px;
+            opacity: 0.45;
+        }
+
+        .pattern-sun {
+            top: -10px;
+            right: 60px;
+            width: 150px;
+            opacity: 0.75;
+        }
+
+        .pattern-arc-yellow {
+            top: 20px;
+            left: 30px;
+            width: 220px;
+            opacity: 0.5;
+        }
+
+        .pattern-arc-yellow-long {
+            bottom: 30px;
+            right: 60px;
+            width: 140px;
+            transform: rotate(8deg);
+            opacity: 0.5;
+        }
+
+        .pattern-flower-yellow {
+            bottom: -30px;
+            left: 40px;
+            width: 220px;
+            opacity: 0.5;
+        }
+
+        .pattern-hook-coral {
+            top: 30px;
+            right: 40px;
+            width: 120px;
+            transform: rotate(-6deg);
+            opacity: 0.55;
+        }
+
+        .pattern-flower-blue {
+            bottom: -35px;
+            right: 30px;
+            width: 200px;
+            opacity: 0.5;
+        }
+
+        .pattern-arc-white {
+            top: 35px;
+            left: 50px;
+            width: 170px;
+            opacity: 0.45;
+        }
+
+        .pattern-arc-coral {
+            bottom: 20px;
+            right: 40px;
+            width: 180px;
+            opacity: 0.55;
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 2.2rem; /* Size matched to guidelines */
+            font-weight: 600;
+            color: var(--brand-purple);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-mark {
+            width: 52px;
+            height: 52px;
+            display: block;
+        }
+
+        .logo-text {
+            line-height: 1;
+        }
+
+        .logo-accent {
+            color: var(--brand-orange);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--brand-dark);
+            font-weight: 500;
+            font-size: 1rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--brand-purple);
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--brand-purple);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 60px 20px;
+            max-width: 1200px;
+            margin: auto;
+            gap: 40px;
+            min-height: 80vh; 
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            flex: 1;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: var(--brand-purple);
+        }
+
+        .hero p {
+            font-size: 1.125rem;
+            margin-bottom: 30px;
+            color: var(--brand-dark);
+        }
+
+        .hero-image {
+            flex: 1;
+            position: relative;
+            text-align: center;
+            z-index: 2;
+        }
+
+        /* Updated Hero Image */
+        .hero-image img {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 30px;
+            /* Using Brand Purple for the shadow to match the theme */
+            box-shadow: 20px 20px 0px var(--brand-purple);
+            transition: transform 0.3s ease;
+        }
+        
+        .hero-image img:hover {
+             transform: scale(1.02);
+        }
+
+        /* --- PROGRAMS / LEARN SECTION --- */
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .program-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 25px;
+            text-align: left;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border-bottom: 5px solid var(--brand-purple);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .program-card:nth-child(even) {
+            border-bottom: 5px solid var(--brand-orange);
+        }
+
+        .program-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+
+        .program-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .program-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 5px;
+        }
+
+        .age-tag {
+            display: inline-block;
+            background: var(--brand-cream);
+            color: var(--brand-orange);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            align-self: flex-start;
+        }
+
+        /* --- ABOUT SECTION --- */
+        .about-section {
+            background: linear-gradient(180deg, #fff3ec 0%, #ffffff 55%, #ffffff 100%);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        
+        /* Updated About Image Style */
+        .about-image img {
+            width: 100%; 
+            border-radius: 30px; 
+            box-shadow: -15px 15px 0 var(--brand-orange);
+        }
+
+        .about-content h3 {
+            color: var(--brand-dark);
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+        }
+
+        .about-list {
+            list-style: disc;
+            padding-left: 20px;
+        }
+
+        .about-list li {
+            margin-bottom: 10px;
+            font-weight: 500;
+            font-size: 1.02rem;
+        }
+
+        .about-list li::before {
+            content: none;
+        }
+
+        .about-panels {
+            display: grid;
+            gap: 20px;
+            margin: 25px 0 30px;
+        }
+
+        .info-card {
+            background: #fff1e9;
+            border-radius: 18px;
+            padding: 22px 24px;
+            border: 1px solid rgba(254, 130, 106, 0.2);
+        }
+
+        .info-card h3 {
+            color: var(--brand-dark);
+            margin-bottom: 12px;
+        }
+
+        .about-contact {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 24px;
+            padding: 24px;
+            background: var(--white);
+            border-radius: 18px;
+            border: 1px solid rgba(0,0,0,0.05);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+        }
+
+        .about-contact .contact-info-item {
+            font-size: 1rem;
+            margin: 6px 0;
+        }
+
+        .about-contact .btn {
+            margin-top: 12px;
+        }
+
+        .about-social-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .about-social-icons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .about-social-icons a {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--brand-dark);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .about-social-icons a:hover {
+            background: var(--brand-orange);
+        }
+
+        /* --- TESTIMONIALS SECTION --- */
+        .testimonials-section {
+            background-color: var(--brand-cream);
+            padding-bottom: 100px;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: var(--white);
+            padding: 28px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .testimonial-avatar {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background: var(--brand-purple);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .testimonial-name {
+            font-weight: 600;
+            color: var(--brand-dark);
+        }
+
+        .testimonial-date {
+            font-size: 0.85rem;
+            color: #777;
+        }
+
+        .testimonial-rating {
+            display: flex;
+            gap: 6px;
+            margin: 12px 0 8px;
+        }
+
+        .testimonial-rating svg {
+            width: 18px;
+            height: 18px;
+            fill: var(--brand-orange);
+        }
+
+        .testimonial-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--brand-dark);
+            margin-bottom: 8px;
+        }
+
+        .testimonial-text {
+            color: #555;
+        }
+
+        /* --- INQUIRY FORM SECTION --- */
+        .contact-form-section {
+            background: linear-gradient(135deg, var(--brand-purple), #9fa5ff);
+            color: var(--white);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .contact-form-section::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 200px;
+            height: 200px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+        }
+
+        .contact-form-section h2, .contact-form-section p {
+            color: var(--white);
+        }
+
+        .form-box {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            border: 1px solid rgba(255,255,255,0.3);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            text-align: left;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 15px;
+            border-radius: 12px;
+            border: none;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            background: var(--white);
+            transition: outline 0.2s;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: 3px solid var(--brand-orange);
+        }
+
+        .form-submit {
+            width: 200px;
+            margin: 0 auto;
+            display: block;
+        }
+
+        /* --- SIMPLE CONTACT INFO --- */
+        .simple-contact {
+            text-align: center;
+            background: var(--brand-cream);
+        }
+
+        .simple-contact-card {
+            background: var(--white);
+            display: inline-block;
+            padding: 32px 50px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            border-top: 5px solid var(--brand-orange);
+            margin-bottom: 30px;
+        }
+
+        .simple-contact-card h2 {
+            color: var(--brand-dark);
+            margin-bottom: 10px;
+        }
+
+        .contact-info-item {
+            font-size: 1.1rem;
+            margin: 8px 0;
+        }
+
+        .contact-info-item strong {
+            color: var(--brand-purple);
+        }
+
+        .contact-callout {
+            background: #fbe9df;
+            padding: 18px 24px;
+            border-radius: 16px;
+            max-width: 900px;
+            margin: 0 auto;
+            font-size: 1.05rem;
+            color: var(--brand-dark);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--brand-dark);
+            color: var(--white);
+            padding: 60px 0 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .footer-logo {
+            width: 42px;
+            height: 42px;
+        }
+
+        .footer-brand span {
+            color: var(--white);
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            font-weight: 600;
+        }
+
+        footer .tagline {
+            color: #ccc;
+            margin-bottom: 30px;
+            font-size: 1rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .social-icons a {
+            color: var(--white);
+            font-weight: 600;
+            background: rgba(255,255,255,0.1);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+        }
+        
+        .social-icons a:hover {
+            background: var(--brand-orange);
+        }
+        
+        .copyright {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            font-size: 0.9rem;
+            color: #888;
+        }
+
+        /* --- RESPONSIVE MEDIA QUERIES --- */
+        @media (max-width: 900px) {
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding-top: 100px;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .about-image {
+                order: -1; 
+            }
+
+            .about-contact {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .pattern-sun {
+                right: 20px;
+                width: 120px;
+            }
+
+            .pattern-cloud {
+                top: 20px;
+                left: 10px;
+                width: 140px;
+            }
+
+            .pattern-flower-yellow {
+                left: 10px;
+                width: 180px;
+            }
+
+            .pattern-flower-blue {
+                right: 10px;
+                width: 170px;
+            }
+
+            .pattern-arc-yellow-long {
+                right: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                right: 0;
+                background: var(--white);
+                width: 100%;
+                padding: 20px;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .form-grid, .form-group.full-width {
+                grid-template-columns: 1fr;
+                grid-column: span 1;
+            }
+            
+            .simple-contact-card {
+                padding: 28px 20px;
+                width: 100%;
+            }
+
+            .pattern {
+                opacity: 0.35;
+            }
+
+            .pattern-hook-coral,
+            .pattern-arc-white {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="container nav-wrapper">
+            <!-- LOGO SECTION -->
+            <!-- Option 1: CSS Styled Logo (Matches Branding Guidelines) -->
+            <a href="#" class="logo" aria-label="Austem.io home">
+                <img src="favicon.png" alt="Austem.io logo" class="logo-mark">
+                <span class="logo-text">Austem.<span class="logo-accent">io</span></span>
+            </a>
+
+            <!-- Option 2: Image File Logo (Commented out) -->
+            <!-- If you want to use the actual file you uploaded, uncomment this line and replace 'path-to-your-logo.png' -->
+            <!-- <a href="#" class="logo"><img src="path-to-your-logo.png" alt="Austem.io Logo" style="height: 40px;"></a> -->
+
+            <nav class="nav-links" id="navLinks">
+                <a href="#programs">Programs</a>
+                <a href="#about">About</a>
+                <a href="#testimonials">Testimonials</a>
+                <a href="#contact">Contact</a>
+                <a href="#contact" class="btn btn-primary" style="padding: 8px 20px; font-size: 0.9rem;">Book Trial</a>
+            </nav>
+            <div class="hamburger" onclick="toggleMenu()">☰</div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <img src="images/patterns/pattern-01.png" alt="" aria-hidden="true" class="pattern pattern-cloud">
+        <img src="images/patterns/pattern-02.png" alt="" aria-hidden="true" class="pattern pattern-sun">
+        <div class="hero-content">
+            <h1>Empowering Every Learner to Thrive in Skill Building</h1>
+            <p>Austem.io is an innovative educational skill-building platform, empowering kids and teens with future-ready skills in AI, Coding, and Game Development.</p>
+            <a href="#contact" class="btn btn-primary">Book Your Free Trial</a>
+        </div>
+        <div class="hero-image">
+            <!-- FIXED HERO IMAGE: Unsplash link (Student, Tech, Orange Theme) -->
+            <img src="images/hero.jpg" alt="Student learning coding">
+        </div>
+    </section>
+
+    <!-- PROGRAMS SECTION -->
+    <section id="programs" class="section-padding">
+        <img src="images/patterns/pattern-03.png" alt="" aria-hidden="true" class="pattern pattern-arc-yellow">
+        <img src="images/patterns/pattern-09.png" alt="" aria-hidden="true" class="pattern pattern-arc-yellow-long">
+        <div class="container">
+            <h2 class="section-title">Programs We Offer</h2>
+            <p class="section-subtitle">We simplify complex technical concepts while significantly boosting brain functionality and analytical thinking.</p>
+            
+            <div class="programs-grid">
+                
+                <!-- 1. Coding for Kids -->
+                <div class="program-card">
+                    <img src="images/program-1.jpg" alt="Kids Coding">
+                    <span class="age-tag">Age 6 - 8</span>
+                    <h3>Coding for Kids</h3>
+                    <p>Fun, interactive logic building and foundational coding skills.</p>
+                </div>
+
+                <!-- 2. Classic Game Dev -->
+                <div class="program-card">
+                    <img src="images/program-2.jpg" alt="Game Dev">
+                    <span class="age-tag">Age 8 - 10</span>
+                    <h3>Classic Game Development</h3>
+                    <p>Create your own 2D games while learning core programming concepts.</p>
+                </div>
+
+                <!-- 3. Advanced Game Dev -->
+                <div class="program-card">
+                    <img src="images/program-3.svg" alt="Advanced Games">
+                    <span class="age-tag">Age 10 - 16</span>
+                    <h3>Advanced Game Development</h3>
+                    <p>Master complex mechanics and professional game design engines.</p>
+                </div>
+
+                <!-- 4. Classic Python -->
+                <div class="program-card">
+                    <img src="images/program-4.jpg" alt="Python Coding">
+                    <span class="age-tag">Age 10 - 16</span>
+                    <h3>Classic Python Coding</h3>
+                    <p>Introduction to text-based coding with the world's most popular language.</p>
+                </div>
+
+                <!-- 5. Intermediate Python -->
+                <div class="program-card">
+                    <img src="images/program-5.jpg" alt="Intermediate Python">
+                    <span class="age-tag">Age 11 - 16</span>
+                    <h3>Intermediate Python Coding</h3>
+                    <p>Deep dive into algorithms, data structures, and real-world scripting.</p>
+                </div>
+
+                <!-- 6. App Development -->
+                <div class="program-card">
+                    <img src="images/program-6.jpg" alt="App Development">
+                    <span class="age-tag">Age 11 - 16</span>
+                    <h3>Application Development</h3>
+                    <p>Build real mobile apps from scratch and launch them on the store.</p>
+                </div>
+
+                <!-- 7. AI Literacy -->
+                <div class="program-card">
+                    <img src="images/program-7.jpg" alt="AI Literacy">
+                    <span class="age-tag">Age 11 - 16</span>
+                    <h3>AI Literacy</h3>
+                    <p>Understanding the fundamentals of Artificial Intelligence and Machine Learning.</p>
+                </div>
+
+                <!-- 8. Rubik's Cube -->
+                <div class="program-card">
+                    <img src="images/program-8.svg" alt="Rubik's Cube">
+                    <span class="age-tag">Age 8 - 16</span>
+                    <h3>Rubik's Cube (Pipeline)</h3>
+                    <p>Boost memory, focus, and spatial awareness with speedcubing skills.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="section-padding about-section">
+        <div class="container about-grid">
+            <div class="about-image">
+                <!-- FIXED ABOUT IMAGE: Unsplash link (Collaboration, Group) -->
+                <img src="images/about.jpg" alt="Learning together">
+            </div>
+            <div class="about-content">
+                <h2>About Us</h2>
+                <p>Austem.io is an innovative educational platform. We believe the essential skills for tomorrow should be accessible to all learners globally.</p>
+
+                <div class="about-panels">
+                    <div class="info-card">
+                        <h3>Programs We Offer</h3>
+                        <ul class="about-list">
+                            <li>Coding for Kids (Age 6 - 8)</li>
+                            <li>Classic and Advanced Game Development (Age 8 - 16)</li>
+                            <li>Python Coding (Beginner to Intermediate)</li>
+                            <li>Application Development</li>
+                            <li>AI Literacy</li>
+                            <li>Rubik's Cube (Pipeline)</li>
+                        </ul>
+                    </div>
+                    <div class="info-card">
+                        <h3>Our Ongoing Commitments</h3>
+                        <ul class="about-list">
+                            <li>Launch of flexible self-paced courses</li>
+                            <li>Expansion into diverse non-STEM programs</li>
+                            <li>In-house curriculum development (on-campus & online)</li>
+                            <li>Global trainer collaboration</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="about-contact">
+                    <div class="about-contact-details">
+                        <h3>Contact us now!</h3>
+                        <p class="contact-info-item"><strong>Phone:</strong> +1 (123) 456-7890</p>
+                        <p class="contact-info-item"><strong>Email:</strong> info@austem.io</p>
+                        <a href="#contact" class="btn btn-primary">Book your free trial</a>
+                    </div>
+                    <div class="about-social">
+                        <p class="about-social-title">Follow us on</p>
+                        <div class="about-social-icons">
+                            <a href="#" aria-label="Facebook">fb</a>
+                            <a href="#" aria-label="LinkedIn">in</a>
+                            <a href="#" aria-label="YouTube">yt</a>
+                            <a href="#" aria-label="X">x</a>
+                            <a href="#" aria-label="Instagram">ig</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION -->
+    <section id="testimonials" class="section-padding testimonials-section">
+        <img src="images/patterns/pattern-05.png" alt="" aria-hidden="true" class="pattern pattern-hook-coral">
+        <div class="container">
+            <h2 class="section-title">What Parents Say</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">RB</div>
+                        <div>
+                            <div class="testimonial-name">Robert Brown</div>
+                            <div class="testimonial-date">January 12, 2025</div>
+                        </div>
+                    </div>
+                    <div class="testimonial-rating" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M12 .587l3.668 7.431 8.2 1.193-5.934 5.78 1.401 8.179-7.335-3.856-7.335 3.856 1.401-8.179L.132 9.211l8.2-1.193z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 .587l3.668 7.431 8.2 1.193-5.934 5.78 1.401 8.179-7.335-3.856-7.335 3.856 1.401-8.179L.132 9.211l8.2-1.193z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 .587l3.668 7.431 8.2 1.193-5.934 5.78 1.401 8.179-7.335-3.856-7.335 3.856 1.401-8.179L.132 9.211l8.2-1.193z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 .587l3.668 7.431 8.2 1.193-5.934 5.78 1.401 8.179-7.335-3.856-7.335 3.856 1.401-8.179L.132 9.211l8.2-1.193z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 .587l3.668 7.431 8.2 1.193-5.934 5.78 1.401 8.179-7.335-3.856-7.335 3.856 1.401-8.179L.132 9.211l8.2-1.193z"/></svg>
+                    </div>
+                    <div class="testimonial-title">Great choice!</div>
+                    <p class="testimonial-text">The sessions are playful and structured. My child now solves problems with more confidence and curiosity.</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">MI</div>
+                        <div>
+                            <div class="testimonial-name">Maya Iqbal</div>
+                            <div class="testimonial-date">February 3, 2025</div>
+                        </div>
+                    </div>
+                    <div class="testimonial-rating" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M12 .587l3.668 7.431 8.2 1.193-5.934 5.78 1.401 8.179-7.335-3.856-7.335 3.856 1.401-8.179L.132 9.211l8.2-1.193z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 .587l3.668 7.431 8.2 1.193-5.934 5.78 1.401 8.179-7.335-3.856-7.335 3.856 1.401-8.179L.132 9.211l8.2-1.193z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 .587l3.668 7.431 8.2 1.193-5.934 5.78 1.401 8.179-7.335-3.856-7.335 3.856 1.401-8.179L.132 9.211l8.2-1.193z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 .587l3.668 7.431 8.2 1.193-5.934 5.78 1.401 8.179-7.335-3.856-7.335 3.856 1.401-8.179L.132 9.211l8.2-1.193z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 .587l3.668 7.431 8.2 1.193-5.934 5.78 1.401 8.179-7.335-3.856-7.335 3.856 1.401-8.179L.132 9.211l8.2-1.193z"/></svg>
+                    </div>
+                    <div class="testimonial-title">Engaging and clear</div>
+                    <p class="testimonial-text">The instructors explain concepts in a way kids understand. The progress after a few weeks was amazing.</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">SQ</div>
+                        <div>
+                            <div class="testimonial-name">Sana Qureshi</div>
+                            <div class="testimonial-date">March 8, 2025</div>
+                        </div>
+                    </div>
+                    <div class="testimonial-rating" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M12 .587l3.668 7.431 8.2 1.193-5.934 5.78 1.401 8.179-7.335-3.856-7.335 3.856 1.401-8.179L.132 9.211l8.2-1.193z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 .587l3.668 7.431 8.2 1.193-5.934 5.78 1.401 8.179-7.335-3.856-7.335 3.856 1.401-8.179L.132 9.211l8.2-1.193z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 .587l3.668 7.431 8.2 1.193-5.934 5.78 1.401 8.179-7.335-3.856-7.335 3.856 1.401-8.179L.132 9.211l8.2-1.193z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 .587l3.668 7.431 8.2 1.193-5.934 5.78 1.401 8.179-7.335-3.856-7.335 3.856 1.401-8.179L.132 9.211l8.2-1.193z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 .587l3.668 7.431 8.2 1.193-5.934 5.78 1.401 8.179-7.335-3.856-7.335 3.856 1.401-8.179L.132 9.211l8.2-1.193z"/></svg>
+                    </div>
+                    <div class="testimonial-title">Confidence boost</div>
+                    <p class="testimonial-text">My son looks forward to every class. The projects are fun and build real problem-solving skills.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INQUIRY FORM SECTION -->
+    <section id="contact" class="section-padding contact-form-section">
+        <img src="images/patterns/pattern-06.png" alt="" aria-hidden="true" class="pattern pattern-flower-blue">
+        <div class="container">
+            <h2>Get in Touch</h2>
+            <p style="margin-bottom: 30px; opacity:0.9;">To know more about our programs, please fill in the form below. We will connect with you at the earliest to resolve all your queries.</p>
+            
+            <div class="form-box">
+                <form>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <input type="text" placeholder="Full Name *" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="Email *" required>
+                        </div>
+                        <div class="form-group">
+                            <!-- Country Selector -->
+                            <select required>
+                                <option value="" disabled selected>Select Country*</option>
+                                <option value="USA">United States</option>
+                                <option value="UK">United Kingdom</option>
+                                <option value="CA">Canada</option>
+                                <option value="AU">Australia</option>
+                                <option value="IN">India</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" placeholder="Mobile number*">
+                        </div>
+                        <!-- Message Box -->
+                        <div class="form-group full-width">
+                            <textarea rows="4" placeholder="Enter Message*"></textarea>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary form-submit">SUBMIT</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- SIMPLE CONTACT INFO -->
+    <section class="section-padding simple-contact">
+        <img src="images/patterns/pattern-07.png" alt="" aria-hidden="true" class="pattern pattern-arc-white">
+        <div class="container">
+            <div class="simple-contact-card">
+                <h2>Contact us now!</h2>
+                <p class="contact-info-item"><strong>Phone:</strong> +1 (123) 456-7890</p>
+                <p class="contact-info-item"><strong>Email:</strong> info@austem.io</p>
+                <a href="#contact" class="btn btn-primary">Book Trial</a>
+            </div>
+            <div class="contact-callout">
+                <p>Contact us today to book your <strong>free trial</strong> and help your child begin their journey into future-ready skills.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-brand">
+                <img src="favicon.png" alt="Austem.io logo" class="footer-logo">
+                <span>Austem.io</span>
+            </div>
+            <p class="tagline">Empowering Every Learner to Thrive in Skill Building</p>
+            
+            <div class="social-icons">
+                <a href="#">Instagram</a>
+            </div>
+
+            <div class="copyright">
+                &copy; 2025 Austem.io. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const nav = document.getElementById('navLinks');
+            if (nav.style.display === 'flex') {
+                nav.style.display = 'none';
+                nav.classList.remove('active');
+            } else {
+                nav.style.display = 'flex';
+                nav.classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>

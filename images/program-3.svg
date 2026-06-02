@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <rect width="1200" height="800" rx="80" fill="#fff3ec"/>
+  <circle cx="280" cy="280" r="170" fill="#7e85eb"/>
+  <rect x="520" y="150" width="520" height="320" rx="80" fill="#fe826a"/>
+  <circle cx="780" cy="560" r="140" fill="#7e85eb" opacity="0.85"/>
+  <circle cx="420" cy="560" r="90" fill="#fe826a" opacity="0.9"/>
+  <text x="600" y="710" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="64" font-weight="700" fill="#38383a">Advanced Games</text>
+</svg>
